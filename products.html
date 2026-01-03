@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products - LaptopHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: #0f172a;
+            color: white;
+        }
+        
+        .navbar {
+            background: #020617;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin: 40px 0;
+            color: #0ea5e9;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: #1e293b;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+        
+        .price {
+            color: #0ea5e9;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .btn {
+            background: #0ea5e9;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .footer {
+            background: #020617;
+            padding: 30px;
+            text-align: center;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div>
+            <a href="index.html">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="products.html">
+                <i class="fas fa-laptop"></i> Products
+            </a>
+        </div>
+        <div>
+            <a href="#">
+                <i class="fas fa-shopping-cart"></i> Cart (0)
+            </a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <h1 class="page-title">All Products</h1>
+        
+        <div class="products-grid">
+            <!-- ?? ????? ????? ???? -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853" alt="MacBook">
+                <h3>MacBook Pro 14"</h3>
+                <p>Apple M3 Pro, 18GB RAM</p>
+                <div class="price">$1,999.99</div>
+                <button class="btn">Add to Cart</button>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302" alt="Gaming">
+                <h3>ASUS ROG Zephyrus</h3>
+                <p>RTX 4060, 16GB RAM</p>
+                <div class="price">$1,799.99</div>
+                <button class="btn">Add to Cart</button>
+            </div>
+            
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5" alt="Ultrabook">
+                <h3>Dell XPS 13 Plus</h3>
+                <p>Intel i7, 16GB RAM</p>
+                <div class="price">$1,299.99</div>
+                <button class="btn">Add to Cart</button>
+            </div>
+            
+            <!-- ??????? ????? -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8" alt="ThinkPad">
+                <h3>Lenovo ThinkPad X1</h3>
+                <p>Business laptop</p>
+                <div class="price">$1,499.99</div>
+                <button class="btn">Add to Cart</button>
+            </div>
+<!-- ????? ? -->
+<div class="product-card">
+    <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5" alt="Dell XPS">
+    </div>
+    <div class="product-info">
+        <h3>Dell XPS 13 Plus</h3>
+        <p>Intel i7, 16GB RAM, 512GB SSD, Touchscreen</p>
+        <div class="price">$1,299.99</div>
+        <button class="btn add-to-cart">Add to Cart</button>
+    </div>
+</div>
+
+<!-- ????? ? -->
+<div class="product-card">
+    <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8" alt="Lenovo ThinkPad">
+    </div>
+    <div class="product-info">
+        <h3>Lenovo ThinkPad X1</h3>
+        <p>Business laptop, Intel i5, 8GB RAM, 256GB SSD</p>
+        <div class="price">$999.99</div>
+        <button class="btn add-to-cart">Add to Cart</button>
+    </div>
+</div>
+
+<!-- ????? ? -->
+<div class="product-card">
+    <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed" alt="Gaming Laptop">
+    </div>
+    <div class="product-info">
+        <h3>MSI Katana GF66</h3>
+        <p>RTX 3050, Intel i5, 16GB RAM, 512GB SSD</p>
+        <div class="price">$1,199.99</div>
+        <button class="btn add-to-cart">Add to Cart</button>
+    </div>
+</div>
+
+<!-- ????? ? -->
+<div class="product-card">
+    <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1600003263720-95b45a4035d5" alt="HP Laptop">
+    </div>
+    <div class="product-info">
+        <h3>HP Spectre x360</h3>
+        <p>2-in-1 Convertible, Intel i7, 16GB RAM, 1TB SSD</p>
+        <div class="price">$1,499.99</div>
+        <button class="btn add-to-cart">Add to Cart</button>
+    </div>
+</div>
+
+<!-- ????? ? -->
+<div class="product-card">
+    <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef" alt="Acer Laptop">
+    </div>
+    <div class="product-info">
+        <h3>Acer Swift 3</h3>
+        <p>Ultra-thin, AMD Ryzen 5, 8GB RAM, 512GB SSD</p>
+        <div class="price">$699.99</div>
+        <button class="btn add-to-cart">Add to Cart</button>
+    </div>
+</div>
+
+<!-- ????? ?? -->
+<div class="product-card">
+    <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12" alt="Microsoft Surface">
+    </div>
+    <div class="product-info">
+        <h3>Microsoft Surface Laptop 5</h3>
+        <p>Touchscreen, Intel i5, 8GB RAM, 256GB SSD</p>
+        <div class="price">$999.99</div>
+        <button class="btn add-to-cart">Add to Cart</button>
+    </div>
+</div>
+
+<!-- ????? ?? (????? ?????) -->
+<div class="product-card">
+    <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f" alt="Keyboard">
+    </div>
+    <div class="product-info">
+        <h3>Mechanical Keyboard</h3>
+        <p>RGB Mechanical Gaming Keyboard</p>
+        <div class="price">$89.99</div>
+        <button class="btn add-to-cart">Add to Cart</button>
+    </div>
+</div>
+
+<!-- ????? ?? (????? ?????) -->
+<div class="product-card">
+    <div class="product-img">
+        <img src="https://images.unsplash.com/photo-1555680202-c86f0e12f086" alt="Mouse Pad">
+    </div>
+    <div class="product-info">
+        <h3>Gaming Mouse Pad</h3>
+        <p>XXL RGB Gaming Mouse Pad</p>
+        <div class="price">$29.99</div>
+        <button class="btn add-to-cart">Add to Cart</button>
+    </div>
+</div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <p>&copy; 2024 LaptopHub - All Products Page</p>
+        <p style="margin-top: 10px; color: #94a3b8;">
+            Demo website for learning web development
+        </p>
+    </footer>
+    
+    <script>
+        // ??????? ???? ???? ??? ????
+        let cartCount = 0;
+        
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function() {
+                cartCount++;
+                document.querySelector('.fa-shopping-cart').parentElement.textContent = `Cart (${cartCount})`;
+                alert('Product added to cart!');
+            });
+        });
+    </script>
+</body>
+</html>

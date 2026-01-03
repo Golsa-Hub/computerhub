@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaptopHub | Premium Laptops & Tech</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ????? ??? ?????? ???? */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+        }
+
+        .navbar {
+            background: rgba(2, 6, 23, 0.95);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .nav-brand i {
+            color: #0ea5e9;
+        }
+
+        .neon-text {
+            color: #0ea5e9;
+            text-shadow: 0 0 10px #0ea5e9;
+        }
+
+        .btn {
+            background: #0ea5e9;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .hero {
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .products {
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: contain;
+        }
+
+        .price {
+            color: #0ea5e9;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .footer {
+            background: #020617;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <!-- ???? ?????? -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-laptop-code"></i>
+            <span>Laptop<span class="neon-text">Hub</span></span>
+        </div>
+        <div>
+            <a href="admin/login.html" class="btn">Login</a>
+            <a href="card.html" class="btn" style="background: #8b5cf6">Cart (0)</a>
+        </div>
+    </nav>
+
+    <!-- ??? ???? -->
+    <section class="hero">
+        <h1>Power Your <span class="neon-text">Dreams</span></h1>
+        <p>Premium laptops and tech accessories at amazing prices</p>
+        <br>
+        <a href="#products" class="btn" style="padding: 15px 30px; font-size: 1.2rem;">
+            <i class="fas fa-shopping-bag"></i> Shop Now
+        </a>
+    </section>
+
+    <!-- ??????? -->
+    <section class="products" id="products">
+        <h2 style="text-align: center; font-size: 2rem;">Featured Products</h2>
+        
+        <div class="product-grid">
+            <!-- ????? 1 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853" alt="MacBook">
+                <h3>Apple MacBook Pro</h3>
+                <p>M2 Chip, 16GB RAM, 512GB SSD</p>
+                <div class="price">$1,299.99</div>
+                <button class="btn" style="width: 100%;">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+
+            <!-- ????? 2 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302" alt="Gaming Laptop">
+                <h3>Razer Blade 15</h3>
+                <p>RTX 3080, 32GB RAM, 1TB SSD</p>
+                <div class="price">$2,499.99</div>
+                <button class="btn" style="width: 100%;">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+
+            <!-- ????? 3 -->
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5" alt="Ultrabook">
+                <h3>Dell XPS 13</h3>
+                <p>Intel i7, 16GB RAM, 512GB SSD</p>
+                <div class="price">$1,199.99</div>
+                <button class="btn" style="width: 100%;">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ???? -->
+    <footer class="footer">
+        <p>&copy; 2024 LaptopHub. All rights reserved.</p>
+        <p style="margin-top: 20px; color: #94a3b8;">
+            <i class="fas fa-envelope"></i> contact@laptophub.com |
+            <i class="fas fa-phone"></i> +1 (555) 123-4567
+        </p>
+    </footer>
+
+    <!-- ??????????? -->
+    <script>
+        // ???? ??? Add to Cart ???? ????
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function() {
+                if (this.textContent.includes('Add to Cart')) {
+                    // ????? ??? ??? ????
+                    let cartBtn = document.querySelector('[style*="background: #8b5cf6"]');
+                    let current = parseInt(cartBtn.textContent.match(/\d+/)[0]) || 0;
+                    cartBtn.textContent = `Cart (${current + 1})`;
+                    
+                    // ???? ??????
+                    alert('? Product added to cart!');
+                }
+            });
+        });
+    </script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

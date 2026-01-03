@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - LaptopHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: #f5f5f5;
+            color: #333;
+        }
+        
+        .navbar {
+            background: #020617;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        
+        .cart-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #0ea5e9;
+        }
+        
+        .cart-table {
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background: #0ea5e9;
+            color: white;
+        }
+        
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .product-info img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+        
+        .quantity input {
+            width: 50px;
+            padding: 5px;
+            text-align: center;
+        }
+        
+        .remove-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .cart-summary {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #0ea5e9;
+        }
+        
+        .checkout-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 50px;
+        }
+        
+        .footer {
+            background: #020617;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div>
+            <a href="index.html">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="products.html">
+                <i class="fas fa-laptop"></i> Products
+            </a>
+            <a href="cart.html">
+                <i class="fas fa-shopping-cart"></i> Cart
+            </a>
+        </div>
+        <div>
+            <span style="color: white;">LaptopHub Store</span>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <h1 class="cart-title">?? Your Shopping Cart</h1>
+        
+        <div class="cart-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="cart-items">
+                    <!-- ???????? ??? ???? ????? ??? ???? -->
+                    <tr>
+                        <td>
+                            <div class="product-info">
+                                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853" alt="MacBook">
+                                <div>
+                                    <h4>MacBook Pro 14"</h4>
+                                    <p>M3 Pro, 18GB RAM, 512GB SSD</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td>$1,999.99</td>
+                        <td class="quantity">
+                            <input type="number" value="1" min="1">
+                        </td>
+                        <td>$1,999.99</td>
+                        <td>
+                            <button class="remove-btn" onclick="removeItem(this)">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </td>
+                    </tr>
+                    
+                    <tr>
+                        <td>
+                            <div class="product-info">
+                                <img src="https://images.unsplash.com/photo-1527814050087-3793815479db" alt="Mouse">
+                                <div>
+                                    <h4>Logitech MX Master 3S</h4>
+                                    <p>Wireless Mouse</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td>$99.99</td>
+                        <td class="quantity">
+                            <input type="number" value="2" min="1">
+                        </td>
+                        <td>$199.98</td>
+                        <td>
+                            <button class="remove-btn" onclick="removeItem(this)">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="cart-summary">
+            <h3>Order Summary</h3>
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span>$2,199.97</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping:</span>
+                <span>$0.00 (Free)</span>
+            </div>
+            <div class="summary-row">
+                <span>Tax:</span>
+                <span>$220.00</span>
+            </div>
+            <div class="summary-row total">
+                <span>Total:</span>
+                <span>$2,419.97</span>
+            </div>
+            
+            <button class="checkout-btn" onclick="checkout()">
+                <i class="fas fa-lock"></i> Proceed to Checkout
+            </button>
+            
+            <p style="text-align: center; margin-top: 15px; color: #666;">
+                <a href="products.html" style="color: #0ea5e9;">
+                    <i class="fas fa-arrow-left"></i> Continue Shopping
+                </a>
+            </p>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <p>&copy; 2024 LaptopHub - Shopping Cart Demo</p>
+        <p style="margin-top: 10px; color: #94a3b8;">
+            This is a demo shopping cart page
+        </p>
+    </footer>
+    
+    <script>
+        // ???? ??? ????
+        function removeItem(button) {
+            const row = button.closest('tr');
+            row.style.animation = 'fadeOut 0.3s ease';
+            setTimeout(() => {
+                row.remove();
+                updateTotal();
+            }, 300);
+        }
+        
+        // ???? ????? ???????
+        function updateTotal() {
+            // ????? ??????? ???? ?? ?? ?????? ???
+            alert('Cart updated!');
+        }
+        
+        // ???? checkout
+        function checkout() {
+            const name = prompt('Enter your name:');
+            if (name) {
+                alert(`Thank you ${name}! Your order has been placed.`);
+                window.location.href = 'index.html';
+            }
+        }
+        
+        // ??????? fade out
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; transform: translateX(0); }
+                to { opacity: 0; transform: translateX(-20px); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // ????? ???? ???? ????? ????? ?????
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            input.addEventListener('change', updateTotal);
+        });
+    </script>
+    <script src="assets/js/cart.js"></script>
+</body>
+</html>

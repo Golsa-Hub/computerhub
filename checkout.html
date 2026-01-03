@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - LaptopHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: #f8fafc;
+            color: #333;
+        }
+        
+        .navbar {
+            background: #020617;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 500;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .checkout-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #0ea5e9;
+        }
+        
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .form-section, .order-summary {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            color: #0ea5e9;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #475569;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            border-color: #0ea5e9;
+            outline: none;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .payment-method {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-method:hover, .payment-method.selected {
+            border-color: #0ea5e9;
+            background: #f0f9ff;
+        }
+        
+        .payment-method i {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: #0ea5e9;
+        }
+        
+        .order-items {
+            margin: 25px 0;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            color: #64748b;
+        }
+        
+        .summary-row.total {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #0ea5e9;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #e2e8f0;
+        }
+        
+        .place-order-btn {
+            background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 18px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 25px;
+            transition: transform 0.3s;
+        }
+        
+        .place-order-btn:hover {
+            transform: translateY(-3px);
+        }
+        
+        .footer {
+            background: #020617;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        @media (max-width: 768px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div>
+            <a href="index.html">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <a href="products.html">
+                <i class="fas fa-laptop"></i> Products
+            </a>
+            <a href="cart.html">
+                <i class="fas fa-shopping-cart"></i> Cart
+            </a>
+        </div>
+        <div>
+            <span style="color: white; font-weight: bold;">
+                <i class="fas fa-laptop-code"></i> LaptopHub
+            </span>
+        </div>
+    </nav>
+
+    <!-- Checkout Content -->
+    <div class="container">
+        <h1 class="checkout-title">Secure Checkout</h1>
+        
+        <div class="checkout-grid">
+            <!-- Left Column: Billing Info -->
+            <div class="form-section">
+                <h2 class="section-title">Billing Information</h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name *</label>
+                        <input type="text" placeholder="John" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name *</label>
+                        <input type="text" placeholder="Doe" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" placeholder="john@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" placeholder="+1 (555) 123-4567" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Address *</label>
+                    <input type="text" placeholder="123 Main Street" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>City *</label>
+                        <input type="text" placeholder="New York" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ZIP Code *</label>
+                        <input type="text" placeholder="10001" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Country *</label>
+                    <select required>
+                        <option value="">Select Country</option>
+                        <option value="US">United States</option>
+                        <option value="UK">United Kingdom</option>
+                        <option value="CA">Canada</option>
+                        <option value="AU">Australia</option>
+                        <option value="DE">Germany</option>
+                    </select>
+                </div>
+                
+                <h2 class="section-title" style="margin-top: 40px;">Payment Method</h2>
+                
+                <div class="payment-methods">
+                    <div class="payment-method selected" onclick="selectPayment(this)">
+                        <i class="fab fa-cc-visa"></i>
+                        <div>
+                            <h4>Credit/Debit Card</h4>
+                            <p>Pay securely with your card</p>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-method" onclick="selectPayment(this)">
+                        <i class="fab fa-paypal"></i>
+                        <div>
+                            <h4>PayPal</h4>
+                            <p>Fast and secure payment</p>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-method" onclick="selectPayment(this)">
+                        <i class="fas fa-university"></i>
+                        <div>
+                            <h4>Bank Transfer</h4>
+                            <p>Transfer directly to our account</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card Details (shown when credit card selected) -->
+                <div id="card-details" style="margin-top: 25px;">
+                    <div class="form-group">
+                        <label>Card Number *</label>
+                        <input type="text" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Expiry Date *</label>
+                            <input type="text" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label>CVV *</label>
+                            <input type="text" placeholder="123" maxlength="3">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Cardholder Name *</label>
+                        <input type="text" placeholder="JOHN DOE">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column: Order Summary -->
+            <div class="order-summary">
+                <h2 class="section-title">Order Summary</h2>
+                
+                <div class="order-items">
+                    <div class="order-item">
+                        <div>
+                            <h4>MacBook Pro 14"</h4>
+                            <p>Qty: 1</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <h4>$1,999.99</h4>
+                        </div>
+                    </div>
+                    
+                    <div class="order-item">
+                        <div>
+                            <h4>Logitech MX Master 3S</h4>
+                            <p>Qty: 2</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <h4>$199.98</h4>
+                        </div>
+                    </div>
+                    
+                    <div class="order-item">
+                        <div>
+                            <h4>USB-C Hub</h4>
+                            <p>Qty: 1</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <h4>$49.99</h4>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>$2,249.96</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span style="color: #10b981;">FREE</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span>Tax</span>
+                    <span>$225.00</span>
+                </div>
+                
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span>$2,474.96</span>
+                </div>
+                
+                <div style="margin-top: 25px; padding: 20px; background: #f0f9ff; border-radius: 10px;">
+                    <h4><i class="fas fa-shipping-fast" style="color: #0ea5e9;"></i> Free Shipping</h4>
+                    <p style="margin-top: 8px; color: #64748b;">
+                        Your order qualifies for free express shipping.
+                        Estimated delivery: 2-3 business days.
+                    </p>
+                </div>
+                
+                <div style="margin-top: 25px; padding: 20px; background: #fef3c7; border-radius: 10px;">
+                    <h4><i class="fas fa-shield-alt" style="color: #f59e0b;"></i> Secure Payment</h4>
+                    <p style="margin-top: 8px; color: #92400e;">
+                        <i class="fas fa-lock"></i> Your payment information is encrypted and secure.
+                    </p>
+                </div>
+                
+                <button class="place-order-btn" onclick="placeOrder()">
+                    <i class="fas fa-lock"></i> Place Order & Pay $2,474.96
+                </button>
+                
+                <p style="text-align: center; margin-top: 15px; color: #64748b;">
+                    By placing your order, you agree to our 
+                    <a href="#" style="color: #0ea5e9;">Terms & Conditions</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 LaptopHub. All rights reserved.</p>
+        <p style="margin-top: 10px; color: #94a3b8;">
+            <i class="fas fa-lock"></i> Secure Checkout Demo | 
+            <i class="fas fa-shield-alt"></i> 256-bit SSL Encryption
+        </p>
+    </footer>
+
+    <script>
+        // Select Payment Method
+        function selectPayment(element) {
+            // Remove selected class from all
+            document.querySelectorAll('.payment-method').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            // Add to clicked one
+            element.classList.add('selected');
+            
+            // Show/hide card details
+            const cardDetails = document.getElementById('card-details');
+            if (element.querySelector('.fa-cc-visa')) {
+                cardDetails.style.display = 'block';
+            } else {
+                cardDetails.style.display = 'none';
+            }
+        }
+        
+        // Place Order Function
+        function placeOrder() {
+            const name = document.querySelector('input[type="text"]').value;
+            
+            if (!name) {
+                alert('Please fill in your billing information!');
+                return;
+            }
+            
+            // Show loading
+            const btn = document.querySelector('.place-order-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            btn.disabled = true;
+            
+            // Simulate processing
+            setTimeout(() => {
+                alert(`?? Thank you ${name}! Your order has been placed successfully.\n\nYou will receive a confirmation email shortly.`);
+                window.location.href = 'index.html';
+            }, 2000);
+        }
+        
+        // Format card number
+        document.querySelector('input[placeholder="1234 5678 9012 3456"]').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            let formatted = value.match(/.{1,4}/g)?.join(' ') || '';
+            e.target.value = formatted;
+        });
+        
+        // Format expiry date
+        document.querySelector('input[placeholder="MM/YY"]').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2, 4);
+            }
+            e.target.value = value;
+        });
+    </script>
+</body>
+</html>
